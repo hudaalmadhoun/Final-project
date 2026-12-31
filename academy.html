@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9ff">
+  <title>رحلتي التسويقية | Mirsal Go</title>
+  <link rel="icon" href="assets/marketpilot-mirsal-mark.png" type="image/png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/academy.css">
+  <link rel="stylesheet" href="css/mascot.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="academy-page">
+<a class="skip-link" id="academy-skip" href="#academy-main">انتقل إلى الدرس</a>
+  <header class="academy-topbar">
+    <div class="academy-topbar-inner">
+      <a class="brand" href="index.html" aria-label="Mirsal Go، الرئيسية"><img src="assets/marketpilot-mirsal-mark.png" alt="">Mirsal Go</a>
+      <div class="academy-topbar-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="التبديل إلى النمط الليلي" hidden>
+          <span class="theme-target-dark"><span data-icon="moon" data-size="17"></span> ليلي</span>
+          <span class="theme-target-light"><span data-icon="sun" data-size="17"></span> نهاري</span>
+        </button>
+        <a href="index.html#program" class="academy-home-link nav-link"><span data-icon="home" data-size="18"></span> <span class="academy-home-label">عن البرنامج</span></a>
+        <button type="button" class="motion-toggle" data-motion-toggle aria-label="تقليل الحركة" aria-pressed="false" hidden>
+          <span class="academy-motion-icon" data-icon="motion" data-size="18"></span>
+          <span class="academy-motion-label">تقليل الحركة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="academy-shell">
+    <section class="journey-overview" aria-label="تقدّم الرحلة">
+      <div id="academy-progress"></div>
+      <details id="academy-map" class="journey-map" hidden>
+        <summary class="nav-link">
+          <span data-icon="list" data-size="19"></span> مراحل الرحلة
+          <span class="journey-map-chevron" data-icon="chevron-down" data-size="16"></span>
+        </summary>
+        <nav id="academy-navigation" aria-label="مراحل البرنامج"></nav>
+      </details>
+    </section>
+    <main id="academy-main" tabindex="-1">
+      <p class="academy-loading" role="status">جارٍ فتح رحلتك…</p>
+      <noscript><p>فعّل JavaScript لتشغيل البرنامج التدريبي وحفظ تقدّمك.</p></noscript>
+    </main>
+    <p class="academy-storage" id="academy-storage" hidden><span data-icon="bookmark" data-size="16"></span> يُحفظ تقدّمك على هذا المتصفح.</p>
+  </div>
+  <div id="academy-toast" class="academy-toast" role="status" aria-live="polite"></div>
+  <script src="js/theme.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/captions.js"></script>
+  <script src="js/academy-curriculum.js"></script>
+  <script src="js/academy-lectures.js"></script>
+  <script src="js/academy-video-durations.js"></script>
+  <script src="js/academy-files.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/mascot.js"></script>
+  <script src="js/academy.js"></script>
+</body>
+</html>

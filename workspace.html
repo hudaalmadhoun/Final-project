@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6fb">
+  <title>مساحة العمل | Mirsal Go</title>
+  <link rel="icon" href="assets/marketpilot-mirsal-mark.png" type="image/png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="workspace-page">
+<a class="skip-link" id="workspace-skip" href="#workspace-main">انتقل إلى المحتوى</a>
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <div class="app-brand-row">
+        <a href="index.html" class="brand" aria-label="Mirsal Go، الرئيسية"><img src="assets/marketpilot-mirsal-mark.png" alt="">Mirsal Go</a>
+        <span class="app-demo">تجربة الواجهة</span>
+      </div>
+      <nav aria-label="أقسام مساحة العمل" class="app-nav">
+        <a class="nav-link" href="#overview" data-view="overview" aria-current="page"><span data-icon="grid"></span> نظرة عامة</a>
+        <a class="nav-link" href="#projects" data-view="projects"><span data-icon="folder"></span> المشاريع</a>
+        <a class="nav-link" href="#posts" data-view="posts"><span data-icon="file"></span> المنشورات</a>
+        <a class="nav-link" href="#calendar" data-view="calendar"><span data-icon="calendar"></span> التقويم</a>
+        <a class="nav-link" href="#campaigns" data-view="campaigns"><span data-icon="megaphone"></span> الحملات</a>
+        <a class="nav-link" href="#analytics" data-view="analytics"><span data-icon="chart"></span> التقارير</a>
+        <a class="nav-link" href="#assistant" data-view="assistant"><span data-icon="sparkles"></span> مساعد المحتوى</a>
+        <a class="nav-link" href="#settings" data-view="settings"><span data-icon="settings"></span> الإعدادات</a>
+      </nav>
+      <div class="app-sidebar-foot">
+        <p><img src="assets/marketpilot-mirsal-draft.webp" alt="" decoding="async"> تُحفظ بيانات التجربة في هذا المتصفح.</p>
+        <a class="nav-link" href="index.html"><span data-icon="home" data-size="17"></span> الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-header">
+        <div class="app-breadcrumb"><span>مساحة العمل</span><span class="breadcrumb-divider">/</span><strong id="workspace-title">نظرة عامة</strong></div>
+        <div class="app-header-controls">
+          <label class="app-project-label"><span data-icon="folder" data-size="17"></span><span class="sr-only">المشروع الحالي</span><select id="project-switcher" aria-label="المشروع الحالي"></select></label>
+          <time id="workspace-date" class="app-date"></time>
+          <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false" hidden>تقليل الحركة</button>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="التبديل إلى النمط الليلي" hidden>
+            <span class="theme-target-dark"><span data-icon="moon" data-size="17"></span> ليلي</span>
+            <span class="theme-target-light"><span data-icon="sun" data-size="17"></span> نهاري</span>
+          </button>
+        </div>
+      </header>
+      <main id="workspace-main" class="app-content" tabindex="-1"></main>
+      <noscript><p class="app-content">فعّل JavaScript لتشغيل مساحة العمل.</p></noscript>
+    </div>
+  </div>
+  <div id="workspace-toast" class="workspace-toast" role="status" aria-live="polite"></div>
+  <dialog id="workspace-dialog" class="workspace-dialog" aria-label="إدارة عناصر مساحة العمل"></dialog>
+  <script src="js/theme.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/workspace-data.js"></script>
+  <script src="js/workspace-views.js"></script>
+  <script src="js/workspace.js"></script>
+</body>
+</html>

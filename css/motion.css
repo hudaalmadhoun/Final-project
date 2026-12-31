@@ -1,0 +1,262 @@
+:root {
+  --motion-fast: 120ms;
+  --motion-control: 180ms;
+  --motion-entry: 360ms;
+  --motion-card: 420ms;
+  --motion-accent: 540ms;
+  --motion-stagger: 45ms;
+  --motion-pose: 420ms;
+  --motion-progress: 360ms;
+  --motion-ease-out: cubic-bezier(.2, .8, .28, 1);
+  --motion-ease-control: cubic-bezier(.2, .55, .28, 1);
+  --motion-ease-pop: cubic-bezier(.24, .84, .34, 1.17);
+}
+
+:is(.btn, .nav-link, .quiz-option, .lesson-check, .calendar-event, [data-motion-toggle]) {
+  transition:
+    background-color var(--motion-control) var(--motion-ease-control),
+    border-color var(--motion-control) var(--motion-ease-control),
+    color var(--motion-control) var(--motion-ease-control),
+    box-shadow var(--motion-control) var(--motion-ease-control),
+    translate var(--motion-fast) var(--motion-ease-out),
+    scale var(--motion-fast) var(--motion-ease-out);
+}
+
+:is(.file-upload, .filter-search, .app-project-label, .lesson-field input, .lesson-field textarea, .lesson-field select) {
+  transition:
+    background-color var(--motion-control) var(--motion-ease-control),
+    border-color var(--motion-control) var(--motion-ease-control);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.btn, [data-motion-toggle]):not(:disabled):not([aria-disabled="true"]):hover {
+    translate: 0 -2px;
+    box-shadow: 0 5px 12px #38245c22;
+  }
+}
+
+:is(.btn, [data-motion-toggle]):not(:disabled):not([aria-disabled="true"]):active {
+  translate: 0 1px;
+  scale: .96;
+  box-shadow: none;
+}
+
+.hero-copy,
+.hero-art,
+#academy-main > .lesson-header:not(.lesson-slide-header),
+#workspace-main[data-motion-view-entry] > .view-heading,
+[data-motion-reveal][data-motion-visible]:not(#program),
+#program[data-motion-visible] > .section-heading {
+  animation: motion-enter var(--motion-entry) var(--motion-ease-out);
+}
+
+.hero-art { animation-delay: 55ms; animation-fill-mode: backwards; }
+
+.motion-mascot {
+  animation: motion-mascot-enter var(--motion-pose) var(--motion-ease-out);
+}
+
+.lesson-feedback:not([hidden]):not(:empty),
+.file-status:not(:empty),
+:is(.academy-toast, .workspace-toast):not([hidden]):not(:empty) {
+  animation: motion-feedback-enter var(--motion-control) var(--motion-ease-out);
+}
+
+.progress-fill {
+  transition: width var(--motion-progress) var(--motion-ease-out);
+}
+
+.program-card[data-motion-visible],
+#academy-main > :is(.portfolio-preview, .lesson-summary-grid) > .lesson-card,
+#workspace-main[data-motion-view-entry] > .view-card,
+#workspace-main[data-motion-view-entry] :is(.metrics-grid, .project-grid, .view-columns) > :is(.metric-card, .project-card, .view-card) {
+  animation: motion-card-arrive var(--motion-card) var(--motion-ease-out) backwards;
+  animation-delay: calc(var(--motion-order, 0) * var(--motion-stagger));
+}
+
+:is(.metrics-grid, .project-grid, .view-columns, .portfolio-preview, .lesson-summary-grid) > :nth-child(2n) { --motion-order: 1; }
+:is(.metrics-grid, .project-grid, .view-columns, .lesson-summary-grid) > :nth-child(3n) { --motion-order: 2; }
+
+:is(.project-card, .metric-card, .view-card, .lesson-summary) {
+  transition:
+    border-color var(--motion-control) var(--motion-ease-control),
+    box-shadow var(--motion-control) var(--motion-ease-control);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.project-card, .metric-card, .view-card, .lesson-summary):hover {
+    border-color: #dac7ef;
+    box-shadow: 0 7px 20px #43266b0e;
+  }
+
+  :is(.project-card, .metric-card):hover :is(.project-symbol, .metric-icon) {
+    rotate: -7deg;
+    scale: 1.08;
+  }
+
+  .entry-row:hover :is(.entry-icon, .status-pill) { translate: 0 -2px; }
+}
+
+:is(.project-card, .view-card, .lesson-summary):focus-within {
+  border-color: var(--menu-line);
+}
+
+:is(.project-symbol, .metric-icon, .entry-icon, .status-pill) {
+  transition:
+    translate var(--motion-control) var(--motion-ease-out),
+    rotate var(--motion-control) var(--motion-ease-out),
+    scale var(--motion-control) var(--motion-ease-out);
+}
+
+.app-nav a { position: relative; }
+
+.app-nav a::before {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 24%;
+  width: 2px;
+  border-radius: 100px;
+  background: var(--menu-accent);
+  content: "";
+  opacity: 0;
+  scale: 1 .45;
+  transition:
+    scale var(--motion-control) var(--motion-ease-pop),
+    opacity var(--motion-fast) var(--motion-ease-out);
+}
+
+.app-nav a[aria-current="page"]::before {
+  opacity: 1;
+  scale: 1 1;
+}
+
+.app-nav a[aria-current="page"] > [data-icon],
+.calendar-modes .btn[aria-pressed="true"] {
+  animation: motion-select var(--motion-entry) var(--motion-ease-pop);
+}
+
+:is(.lesson-field, .file-annotation label, .workspace-page .field):focus-within {
+  color: var(--menu-accent);
+}
+
+:is(.lesson-field, .file-annotation, .workspace-page .field) :is(input, select, textarea):focus-visible {
+  border-color: var(--focus-outline);
+}
+
+:is(.quiz-option, .lesson-check) input:checked {
+  animation: motion-select var(--motion-control) var(--motion-ease-pop);
+}
+
+.file-preview > .file-figure,
+.post-media > .file-figure {
+  animation: motion-enter var(--motion-entry) var(--motion-ease-out);
+}
+
+#workspace-main[data-motion-view-entry] .chart-fill {
+  transform-origin: right center;
+  animation: motion-chart-grow var(--motion-accent) var(--motion-ease-out) backwards;
+  animation-delay: calc(65ms + var(--motion-order, 0) * var(--motion-stagger));
+}
+
+.workspace-dialog[open] {
+  animation: motion-dialog-enter var(--motion-entry) var(--motion-ease-out);
+}
+
+.workspace-dialog[open]::backdrop {
+  animation: motion-backdrop-enter var(--motion-control) var(--motion-ease-control);
+}
+
+[data-motion-toggle] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 5px 9px;
+  border: 1px solid #ebdff3;
+  border-radius: 9px;
+  background: #fcf9ff;
+  color: #5b4673;
+  font-size: .84rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+[data-motion-toggle][aria-pressed="true"] {
+  border-color: #d7c4ee;
+  background: #f0e8fa;
+  color: #4e3275;
+}
+
+[data-motion-toggle]:disabled {
+  cursor: default;
+}
+
+@keyframes motion-enter {
+  from { opacity: .88; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes motion-card-arrive {
+  from { opacity: .45; translate: 0 16px; scale: .975; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes motion-select {
+  from { scale: .8; }
+  to { scale: 1; }
+}
+
+@keyframes motion-chart-grow {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+@keyframes motion-dialog-enter {
+  from { opacity: .55; translate: 0 13px; scale: .97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes motion-backdrop-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes motion-mascot-enter {
+  from { opacity: .86; translate: 0 7px; scale: .988; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes motion-feedback-enter {
+  from { opacity: .9; translate: 0 3px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+html[data-motion="reduced"],
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="reduced"] :is(.btn, [data-motion-toggle], .project-symbol, .metric-icon, .entry-icon, .status-pill) {
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  :is(.btn, [data-motion-toggle], .project-symbol, .metric-icon, .entry-icon, .status-pill) {
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+  }
+}
